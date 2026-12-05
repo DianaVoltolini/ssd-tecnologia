@@ -79,3 +79,13 @@ Confira `http://localhost:3000/torre`. Valide também uma subrota direta em
 janela anônima, senha incorreta, conta sem permissão, login administrativo e
 acesso após sair. Após o deploy, confirme os cabeçalhos na resposta pública
 do login e confira que o site institucional continua acessível.
+
+### Auditoria da implantação
+
+O plano inicial e a infraestrutura ficam em
+`supabase/migrations/20261205185703_torre_auditoria.sql`.
+A liberação da Auditoria exige o mesmo UUID nas variáveis da Torre e na
+tabela `public.ssd_audit_admins`. Em novos ambientes, após criar a conta,
+insira na tabela apenas o UUID do administrador autorizado. A conta inicial
+já foi liberada no projeto SSD. Use a sessão autenticada e a chave
+publishable: as políticas RLS protegem leitura e edição.
