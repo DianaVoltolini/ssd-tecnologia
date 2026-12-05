@@ -7,6 +7,7 @@ import { FileText, Mail, MapPin, Phone } from "lucide-react";
 const navigation = [
   { label: "Início", href: "/" },
   { label: "Serviços", href: "/servicos" },
+  { label: "Suporte remoto", href: "/suporte" },
   { label: "Contrato Mensal", href: "/contrato-mensal" },
   { label: "Sobre", href: "/sobre" },
   { label: "Contato", href: "/contato" },

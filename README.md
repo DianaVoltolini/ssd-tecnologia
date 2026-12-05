@@ -89,3 +89,18 @@ tabela `public.ssd_audit_admins`. Em novos ambientes, após criar a conta,
 insira na tabela apenas o UUID do administrador autorizado. A conta inicial
 já foi liberada no projeto SSD. Use a sessão autenticada e a chave
 publishable: as políticas RLS protegem leitura e edição.
+
+### Piloto de suporte remoto
+
+- Combine o atendimento pelo canal oficial da SSD e peça ao cliente para abrir
+  `/suporte` no Windows. O botão baixa o executável portátil oficial do RustDesk.
+- Solicite apenas o ID. No RustDesk do técnico, selecione **Solicitar aprovação**
+  (Request approval) para que o cliente aceite a conexão manualmente na tela.
+  Se necessário, o cliente pode conferir em **Configurações → Segurança**
+  se a aprovação por clique está habilitada. O técnico não pede a senha do
+  aplicativo, nem instala serviço ou configura acesso permanente.
+- Acompanhe o teste em ambiente autorizado. Registre autorização, início e
+  encerramento no registro interno escolhido pela SSD, sem guardar ID ou senhas
+  na Auditoria. Encerre a conexão e peça ao cliente que feche o aplicativo.
+- O piloto usa a infraestrutura pública do RustDesk. A página não recebe dados
+  da sessão e não registra atendimentos automaticamente. A VPN é uma etapa posterior.

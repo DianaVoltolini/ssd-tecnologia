@@ -10,6 +10,7 @@ import { useState } from "react";
 const navItems = [
   { label: "Início", href: "/" },
   { label: "Serviços", href: "/servicos" },
+  { label: "Suporte remoto", href: "/suporte" },
   { label: "Contrato Mensal", href: "/contrato-mensal" },
   { label: "Sobre", href: "/sobre" },
   { label: "Contato", href: "/contato" },
@@ -38,14 +39,14 @@ export default function Header() {
         </Link>
 
         {/* MENU DESKTOP */}
-        <nav className="hidden items-center gap-12 md:flex">
+        <nav className="hidden items-center gap-5 md:flex xl:gap-10">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               className="
                 relative
-                text-[17px]
+                text-sm xl:text-[17px]
                 font-semibold
                 text-[#0B1020]
                 transition
