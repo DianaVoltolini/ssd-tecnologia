@@ -22,11 +22,11 @@ export default function TorreNav() {
   }
 
   return (
-    <aside className="border-b border-[#DFE7F7] bg-white md:border-r md:border-b-0">
-      <nav aria-label="Menu da Torre" className="hidden space-y-1 p-4 md:block">{items()}</nav>
+    <aside className="sticky top-[var(--torre-topo)] z-20 self-start border-b border-[#DFE7F7] bg-white md:static md:z-auto md:self-stretch md:border-r md:border-b-0">
+      <nav aria-label="Menu da Torre" className="hidden space-y-1 p-4 md:sticky md:top-[var(--torre-topo)] md:block md:max-h-[calc(100dvh-var(--torre-topo))] md:overflow-y-auto">{items()}</nav>
       <details className="p-3 md:hidden">
         <summary className="flex min-h-10 cursor-pointer items-center gap-2 rounded-lg px-3 text-sm font-semibold text-[#002198] focus-visible:outline-2"><Menu size={18} aria-hidden="true" /> Menu</summary>
-        <nav aria-label="Menu da Torre" className="mt-2 space-y-1">{items()}</nav>
+        <nav aria-label="Menu da Torre" className="mt-2 max-h-[max(3rem,calc(100dvh-var(--torre-topo)-4.5rem))] space-y-1 overflow-y-auto">{items()}</nav>
       </details>
     </aside>
   );
