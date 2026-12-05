@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, Download, Headphones, MessageCircle, Monitor, ShieldCheck } from "lucide-react";
+import { Download, Headphones, MessageCircle, Monitor, ShieldCheck } from "lucide-react";
 import Header from "@/src/components/layout/Header";
 import Footer from "@/src/components/layout/Footer";
 
@@ -13,24 +13,23 @@ export const metadata: Metadata = {
 };
 
 const download = "https://github.com/rustdesk/rustdesk/releases/download/1.5.3/rustdesk-1.5.3-x86_64.exe";
-const release = "https://github.com/rustdesk/rustdesk/releases/tag/1.5.3";
 const contact = "https://wa.me/5547999874509?text=" + encodeURIComponent("Olá! Preciso de suporte remoto da SSD Tecnologia.");
 
 const steps = [
   {
     icon: Download,
     title: "Baixe o assistente de suporte",
-    description: "Baixe o RustDesk portátil no computador Windows que receberá o atendimento.",
+    description: "Baixe o aplicativo no computador que receberá o atendimento remoto.",
   },
   {
     icon: Monitor,
     title: "Abra o aplicativo e informe seu ID",
-    description: "Execute o arquivo .exe sem instalar. Informe apenas o ID mostrado na tela ao técnico com quem você já está falando.",
+    description: "Execute o arquivo baixado nos downloads e informe o ID mostrado na tela.",
   },
   {
     icon: ShieldCheck,
     title: "Autorize e acompanhe o atendimento",
-    description: "Aceite a solicitação na tela se você estiver aguardando o técnico. Você pode desconectar a qualquer momento. Ao terminar, feche o aplicativo.",
+    description: "Aceite a solicitação na tela e acompanhe o seu atendimento.",
   },
 ];
 
@@ -45,14 +44,16 @@ export default function SupportPage() {
               <Headphones size={18} aria-hidden="true" /> Atendimento técnico SSD
             </p>
             <h1 className="mt-4 text-4xl font-semibold leading-tight tracking-tight text-[#0B1020] sm:text-5xl">Suporte remoto</h1>
-            <p className="mt-4 max-w-md text-base leading-relaxed text-slate-700 sm:text-lg">
-              Receba ajuda no seu computador Windows. O atendimento começa quando você aprova a solicitação na tela.
-            </p>
+            <div className="mt-4 max-w-md space-y-3 text-base leading-relaxed text-slate-700">
+              <p className="text-lg"><strong>Receba assistência no seu computador com nosso atendimento remoto!</strong></p>
+              <p>Acione o suporte no WhatsApp e siga os passos ao lado para iniciar o processo.</p>
+              <p>O atendimento será ativado assim que você aprovar a solicitação na tela junto ao técnico.</p>
+              <p>Se precisar de mais informações ou suporte imediato, entre em contato conosco pelo WhatsApp!</p>
+            </div>
             <a href={contact} target="_blank" rel="noopener noreferrer"
               className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl border border-[#DFE7F7] bg-white px-4 py-3 text-sm font-semibold text-[#002198] hover:border-[#0B5FFF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5FFF]">
               <MessageCircle size={18} aria-hidden="true" /> Falar com a SSD no WhatsApp
             </a>
-            <p className="mt-3 text-sm text-slate-600">Ainda não combinou o atendimento? Fale com a equipe antes de abrir o aplicativo.</p>
           </section>
 
           <section aria-labelledby="support-steps" className="min-w-0 rounded-3xl border border-[#DFE7F7] bg-white p-4 shadow-sm sm:p-7">
@@ -69,16 +70,9 @@ export default function SupportPage() {
               ))}
             </ol>
             <a href={download}
-              className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#002198] px-3 py-3 text-center text-sm font-semibold text-white hover:bg-[#0645C1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5FFF]">
-              <Download size={18} aria-hidden="true" className="shrink-0" /> Baixar assistente para Windows
+              className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#002198] px-3 py-3 text-center text-sm font-semibold text-white! hover:bg-[#0645C1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B5FFF]">
+              <Download size={18} aria-hidden="true" className="shrink-0" /> Baixar acesso remoto
             </a>
-            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs leading-relaxed text-slate-600">
-              <span>RustDesk oficial · Windows 64 bits (x64) · .exe</span>
-              <a href={release} target="_blank" rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-[#002198] underline underline-offset-2">
-                Outras versões <ArrowUpRight size={13} aria-hidden="true" />
-              </a>
-            </div>
             <p className="mt-4 border-t border-[#DFE7F7] pt-4 text-sm leading-relaxed text-slate-700">
               Não informe senhas nem códigos de verificação. Recuse solicitações de pessoas que você não reconhece.
             </p>
