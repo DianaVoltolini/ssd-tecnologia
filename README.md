@@ -44,6 +44,11 @@ Mantenha-as fora do sitemap e dos menus públicos.
 
 ### Configuração antes da publicação
 
+Na Hostinger, configure **Node.js 22.x** nas opções de build da aplicação SSD.
+Mantenha o preset **Next.js**, o comando `npm run build` e a saída `.next`.
+O script de produção usa Webpack para evitar a falha de inicialização do processo
+de CSS observada no Turbopack da hospedagem.
+
 1. No projeto **ssd-tecnologia** do Supabase, em **Authentication → Sign In / Providers**,
    desative novos cadastros e logins anônimos. Mantenha o provedor de e-mail habilitado.
    Configure a URL do site como `https://ssdtecnologia.com.br`.
