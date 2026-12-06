@@ -40,7 +40,7 @@ export async function saveClient(id: string | null, _: string, form: FormData) {
   if (error || !data) return "Não foi possível salvar o cliente. Confira os dados e tente novamente.";
   revalidatePath(root);
   revalidatePath(root + "/" + data.id);
-  redirect(root + "/" + data.id + "?salvo=cliente");
+  redirect(root);
 }
 
 export async function saveEquipment(clientId: string, id: string | null, _: string, form: FormData) {

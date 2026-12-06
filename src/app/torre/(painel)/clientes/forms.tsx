@@ -108,9 +108,6 @@ export function ClientForm({ client }: { client?: Client }) {
         </div>
         {field(kind === "pj" ? "Razão social" : "Nome completo", "name", { required: true, autoComplete: kind === "pj" ? "organization" : "name" })}
         {kind === "pj" && field("Nome fantasia", "trade_name")}
-        {field("Contato responsável", "contact")}
-        {field("Telefone / WhatsApp", "phone", { type: "tel", autoComplete: "tel" })}
-        {field("E-mail", "email", { type: "email", autoComplete: "email" })}
       </div>
       <fieldset className="grid gap-4 border-t border-[#DFE7F7] pt-4 sm:grid-cols-2">
         <legend className="pr-2 font-semibold">Endereço</legend>
@@ -130,6 +127,12 @@ export function ClientForm({ client }: { client?: Client }) {
         {field("Bairro", "district")}
         {field("Cidade", "city", { autoComplete: "address-level2" })}
         {field("UF", "uf", { autoComplete: "address-level1" })}
+      </fieldset>
+      <fieldset className="grid gap-4 border-t border-[#DFE7F7] pt-4 sm:grid-cols-2">
+        <legend className="pr-2 font-semibold">Contato</legend>
+        {field("Telefone / WhatsApp", "phone", { type: "tel", autoComplete: "tel" })}
+        {field("E-mail", "email", { type: "email", autoComplete: "email" })}
+        {field("Contato responsável", "contact")}
       </fieldset>
       <div>
         <label htmlFor="client-notes" className="text-sm font-semibold">Observações</label>
