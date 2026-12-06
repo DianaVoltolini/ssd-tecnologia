@@ -31,11 +31,9 @@ export default async function ClientPage({ params, searchParams }: {
     <section className="max-w-5xl">
       <Link href={root} className="text-sm font-semibold text-[#002198] hover:underline">← Voltar aos clientes</Link>
       <h1 className="mt-4 break-words text-3xl font-semibold tracking-tight">{client?.name ?? "Novo cliente"}</h1>
-      {salvo === "cliente" || salvo === "equipamento" ? (
-        <p role="status" className="mt-4 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">
-          {salvo === "cliente" ? "Cliente salvo." : "Equipamento salvo."}
-        </p>
-      ) : null}
+      {salvo === "equipamento" && (
+        <p role="status" className="mt-4 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">Equipamento salvo.</p>
+      )}
       <div className="mt-6"><ClientForm key={client?.id ?? "novo"} client={client} /></div>
       {client && <section className="mt-8" aria-labelledby="equipment-title">
         <h2 id="equipment-title" className="text-xl font-semibold">Equipamentos</h2>
