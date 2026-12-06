@@ -16,7 +16,7 @@ export function ClientForm({ client }: { client?: Client }) {
   const [fields, setFields] = useState(() => Object.fromEntries(clientFields.map((key) => [
     key, maskedField(key, client?.[key] ?? ""),
   ])) as Record<ClientField, string>);
-  const [lookup, setLookup] = useState<{ phase: "idle" | "loading" | "done" | "error"; text: string }>({ phase: "idle", text: "" });
+  const [lookup, setLookup] = useState<{ phase: "idle" | "loading" | "done" | "error"; text: string; type?: "cep" | "cnpj" }>({ phase: "idle", text: "" });
   const version = useRef(0);
 
   function cancelLookup() {
@@ -27,12 +27,12 @@ export function ClientForm({ client }: { client?: Client }) {
   async function fetchFields(type: "cep" | "cnpj", key: string) {
     const request = ++version.current;
     const before = fields;
-    setLookup({ phase: "loading", text: "Consultando…" });
+    setLookup({ type, phase: "loading", text: "Consultando…" });
     try {
       const result = await lookupAddress(type, key);
       if (version.current !== request) return;
       if (!result.values) {
-        setLookup({ phase: "error", text: result.error ?? "Não foi possível consultar." });
+        setLookup({ type, phase: "error", text: result.error ?? "Não foi possível consultar." });
         return;
       }
       const incoming = result.values;
@@ -44,9 +44,9 @@ export function ClientForm({ client }: { client?: Client }) {
         }
         return next;
       });
-      setLookup({ phase: "done", text: "Dados preenchidos. Confira e edite se necessário." });
+      setLookup({ type, phase: "done", text: "Dados preenchidos. Confira e edite se necessário." });
     } catch {
-      if (version.current === request) setLookup({ phase: "error", text: "Consulta indisponível. Preencha os campos manualmente." });
+      if (version.current === request) setLookup({ type, phase: "error", text: "Consulta indisponível. Preencha os campos manualmente." });
     }
   }
 
@@ -68,6 +68,12 @@ export function ClientForm({ client }: { client?: Client }) {
         type={options.type ?? "text"} required={options.required}
         autoComplete={options.autoComplete} maxLength={255} />
     </label>;
+  }
+
+  function lookupMessage(type: "cep" | "cnpj") {
+    if (lookup.type !== type || !lookup.text) return null;
+    return <p role={lookup.phase === "error" ? "alert" : "status"}
+      className="mt-2 text-sm text-slate-700">{lookup.text}</p>;
   }
 
   return (
@@ -98,6 +104,7 @@ export function ClientForm({ client }: { client?: Client }) {
             {kind === "pj" && <button type="button" disabled={lookup.phase === "loading"} onClick={() => void fetchFields("cnpj", document)}
               className="min-h-11 shrink-0 rounded-xl border border-[#DFE7F7] px-3 text-sm font-semibold text-[#002198] disabled:opacity-60">Buscar CNPJ</button>}
           </div>
+          {lookupMessage("cnpj")}
         </div>
         {field(kind === "pj" ? "Razão social" : "Nome completo", "name", { required: true, autoComplete: kind === "pj" ? "organization" : "name" })}
         {kind === "pj" && field("Nome fantasia", "trade_name")}
@@ -115,6 +122,7 @@ export function ClientForm({ client }: { client?: Client }) {
             <button type="button" disabled={lookup.phase === "loading"} onClick={() => void fetchFields("cep", fields.cep)}
               className="min-h-11 shrink-0 rounded-xl border border-[#DFE7F7] px-3 text-sm font-semibold text-[#002198] disabled:opacity-60">Buscar CEP</button>
           </div>
+          {lookupMessage("cep")}
         </div>
         {field("Logradouro", "street", { autoComplete: "address-line1" })}
         {field("Número", "number")}
@@ -123,7 +131,6 @@ export function ClientForm({ client }: { client?: Client }) {
         {field("Cidade", "city", { autoComplete: "address-level2" })}
         {field("UF", "uf", { autoComplete: "address-level1" })}
       </fieldset>
-      {lookup.text && <p role={lookup.phase === "error" ? "alert" : "status"} className="text-sm text-slate-700">{lookup.text}</p>}
       <div>
         <label htmlFor="client-notes" className="text-sm font-semibold">Observações</label>
         <textarea className={input} id="client-notes" name="notes" maxLength={2000} rows={3}

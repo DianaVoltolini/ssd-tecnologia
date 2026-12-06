@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireTorreAdmin, torreServerClient } from "@/src/lib/torre/server";
 import { clientFields, cnpjChars, digits, validDocument, type ClientField, type LookupResult } from "@/src/lib/torre/clientes";
+import { lookupCompany, publicText } from "@/src/lib/torre/consulta-cnpj";
 
 const root = "/torre/clientes";
 const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
@@ -63,10 +64,6 @@ export async function saveEquipment(clientId: string, id: string | null, _: stri
   redirect(root + "/" + clientId + "?salvo=equipamento");
 }
 
-function publicText(value: unknown) {
-  return typeof value === "string" ? value.trim().slice(0, 255) : "";
-}
-
 export async function lookupAddress(type: "cep" | "cnpj", input: string): Promise<LookupResult> {
   await requireTorreAdmin();
   if (typeof input !== "string" || input.length > 30) return { error: "Confira os dados da consulta." };
@@ -75,24 +72,16 @@ export async function lookupAddress(type: "cep" | "cnpj", input: string): Promis
   if ((cnpj && !validDocument(key, "pj")) || (!cnpj && key.length !== 8)) {
     return { error: cnpj ? "Confira o CNPJ." : "Informe um CEP com oito dígitos." };
   }
-  const url = cnpj ? "https://brasilapi.com.br/api/cnpj/v1/" + key : "https://viacep.com.br/ws/" + key + "/json/";
+  if (cnpj) return lookupCompany(key);
+
+  const url = "https://viacep.com.br/ws/" + key + "/json/";
   try {
     const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(6500) });
     if (response.status === 404) return { error: "Cadastro não encontrado. Você pode preencher os dados manualmente." };
     if (!response.ok) return { error: "Consulta indisponível. Você pode preencher os dados manualmente." };
     const data = await response.json();
-    if (!data || data.erro || (cnpj && !publicText(data.razao_social))) {
+    if (!data || data.erro) {
       return { error: "Cadastro não encontrado. Você pode preencher os dados manualmente." };
-    }
-    if (cnpj) {
-      return { values: {
-        name: publicText(data.razao_social), trade_name: publicText(data.nome_fantasia),
-        phone: publicText(data.ddd_telefone_1), email: publicText(data.email),
-        cep: typeof data.cep === "number" ? String(data.cep).padStart(8, "0") : publicText(data.cep),
-        street: [publicText(data.descricao_tipo_de_logradouro), publicText(data.logradouro)].filter(Boolean).join(" ").slice(0,255),
-        number: publicText(data.numero), complement: publicText(data.complemento),
-        district: publicText(data.bairro), city: publicText(data.municipio), uf: publicText(data.uf),
-      } };
     }
     return { values: {
       street: publicText(data.logradouro), district: publicText(data.bairro),
