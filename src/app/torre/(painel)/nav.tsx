@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ClipboardCheck, LayoutDashboard, Menu } from "lucide-react";
+import { ClipboardCheck, LayoutDashboard, Menu, Users } from "lucide-react";
 
 export default function TorreNav() {
   const path = usePathname();
   const links = [
     { href: "/torre", label: "Visão Geral", icon: LayoutDashboard, active: path === "/torre" },
+    { href: "/torre/clientes", label: "Clientes", icon: Users, active: path.startsWith("/torre/clientes") },
     { href: "/torre/auditoria", label: "Auditoria", icon: ClipboardCheck, active: path.startsWith("/torre/auditoria") },
   ];
 
